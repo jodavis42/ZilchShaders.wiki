@@ -4,8 +4,7 @@ ZilchFragments use a compositing system to build more complex shaders from reusa
 Attributes are roughly broken up into two categories: Inputs and Outputs. An input marks a field as requesting it's value to come from some other source. An output marks a field as a potential source to fulfill an input request. At compositing time, the inputs and outputs are evaluated in order to determine what the final composited script should be. Here's a simple example showing input/output attributes on between two scripts.
 
 Given two input fragments:
-`
-class FragmentA
+`class FragmentA
 {
   [Output] var Uv : Real2;
   function Main() {}
@@ -14,12 +13,10 @@ class FragmentB
 {
   [Input] var Uv : Real2;
   function Main() {}
-}
-`
+}`
 
 When building the composite of [FragmentA, FragmentB], the resultant composited shader will look like:
-`
-class Result
+`class Result
 {
   function Main()
   {
@@ -29,8 +26,7 @@ class Result
     fragmentB.Uv = fragmentA.Uv;
     fragmentB.Main();
   }
-}
-`
+}`
 
 As you can see, the input of fragment B's Uv field was fulfilled by fragment A's output.
 
