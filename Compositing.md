@@ -18,7 +18,8 @@ class FragmentB
 ```
 
 When building the composite of [FragmentA, FragmentB], the resultant composited shader will look like:
-`class Result
+```C#
+class Result
 {
   function Main()
   {
@@ -28,12 +29,13 @@ When building the composite of [FragmentA, FragmentB], the resultant composited 
     fragmentB.Uv = fragmentA.Uv;
     fragmentB.Main();
   }
-}`
+}
+```
 
 As you can see, the input of fragment B's Uv field was fulfilled by fragment A's output.
 
 The same is true for a more complicated scenario with more than 2 fragments:
-`
+```C#
 class FragmentA
 {
   [Output] var Time : Real;
@@ -54,10 +56,10 @@ class FragmentC
   [Input] var Color : Real4;
   function Main() {}
 }
-`
+```
 
 which will result in the composite:
-`
+```C#
 class Result
 {
   function Main()
@@ -77,7 +79,7 @@ class Result
     fragmentC.Main();
   }
 }
-`
+```
 
 In this case you can see that fragment B takes in both Uv and Time, both of which were outputs from fragment A. Fragment takes in the Uv from fragment B as it was an output, but Time still comes from fragment A since fragment B only input it and didn't output. Likewise, fragment C takes in Color from fragment A.
 
@@ -106,7 +108,8 @@ Resolution of attributes is roughly resolved as following:
 So and input maps to only one output, but an output can map to any available input.
 
 So given a defined cpu stage that outputs Normal and Position and a gpu stage that takes in Color, the fragments:
-`class VertexA
+```C#
+class VertexA
 {
   [Input][Output] var Position : Real3;
   [Output] var Color : Real4;
@@ -124,9 +127,10 @@ class PixelA
   [Input] var Position : Real3;
   [Input][Output] var Color : Real4;
 }
-`
+```
 will create the composited shaders:
-`class CompositedVertex
+```C#
+class CompositedVertex
 {
   [Input] var Position : Real3;
   [Input] var Normal : Real3;
@@ -160,7 +164,7 @@ class CompositedPixel
     
     this.Color = pixelA.Color;
   }
-}`
+}```
 
 Unpacking this example is a bit more complicated so let's take this in smaller pieces.
 First of all, notice that a composite now declared fields. These fields are what's used to actually transfer data between the shader stages. So in this case, the vertex stage takes in Position and Normal since the cpu stage defines them as outputs. Likewise, as both Position and Color are inputs in the Pixel stage and they're available outputs from the Vertex stage then these are both defined as outputs from the vertex stage. Note that while Normal was defined as an output of a vertex fragment, as no pixel fragment inputs it this is not transferred between stages.
