@@ -1,6 +1,6 @@
 ZilchFragments use a compositing system to build more complex shaders from reusable pieces. Data flow is controlled between fragments and shader stages by adding attributes to fields.
 
-# 1. Basics
+# 1. Basics: Inputs and Outputs
 Attributes are roughly broken up into two categories: Inputs and Outputs. An input marks a field as requesting it's value to come from some other source. An output marks a field as a potential source to fulfill an input request. At compositing time, the inputs and outputs are evaluated in order to determine what the final composited script should be. Here's a simple example showing input/output attributes on between two scripts.
 
 Given two input fragments:
@@ -87,7 +87,7 @@ The rough way inputs/outputs are fulfilled is as follows:
 - When a field is an output, it's name and type are recorded as the last fragment to output this field.
 - When a field is an input, if there's a recorded field with the same name and type then the fragment that output this last fulfills the input
 
-#2. Compositing with shader stages
+# 2. Compositing with shader stages
 As shaders are composed of multiple stages, compositing has to handle transferring data between stages as well. This is handled in the exact same was as between fragments within the same stage. For a simple shader pipeline, a shader is composed of 4 stages:
 - Cpu
 - Vertex
@@ -174,7 +174,7 @@ Next notice that the variables on the composite are read from or written to in o
 
 Finally, observe how inputs/outputs are resolved when there's multiple possible sources. It's worth taking an extra minute to evaluate each. Also think about what would happen if VertexA and VertexB were swapped in the compositing order (remember, the last output wins).
 
-#3. Built-ins and Properties
+# 3. Built-ins and Properties
 In a typical shader, constant input data is also transferred via the use of ConstantBuffers or UniformBuffers. These are also available in ZilchShaders, but via two different mechanisms:
 Built-Ins:
 - A built-in is a special uniform described in advance by native. This is used to define known possible inputs that native wants to control how they're grouped together. Common things include camera data, frame time, and so on.
@@ -186,14 +186,14 @@ Now input means more as it can also map to a built-in or property. Note that out
 3. A built-in if the field matches any native defined buffer field
 4. A property can always be created and hence this has no conditional
 
-#4. Hardware stages
+# 4. Hardware stages
 There's a few special variables defined by the hardware that can't be controlled by the user. For instance, the VertexId in a vertex fragment is a special constant provided by the gpu at runtime.
 
 A hardware input can be fulfilled the same way as any other input, only the order chosen is a bit different than before. In particular, a hardware input can be thought of as a mapping to a stage output, but a special one provided by the gpu. For this reason, a hardware input will map after fragment inputs but before stage inputs.
 
 Hardware outputs are a bit of a more special case. Due to complications with compositing when an output is both a hardware output and a stage output, the special attribute [HardwareBuiltInOutput] is used to write to a hardware output. Note that the gpu stage inputs are not considered hardware outputs as they still fit within a programmable interface. 
 
-#5. Advanced attributes
+# 5. Advanced attributes
 
 With the given input/output mechanisms, it's possible to define very complex systems of data transferal, however the resolution order of attributes is fairly strict and not always what is desired. What if a stage input is actually preferable over a fragment input? What if an output should be for a fragment but not a stage? Luckily, this can all be controlled by the user by changing up the attributes. In actuality, [Input] and [Output] are aliases for more complicated attributes.
 
