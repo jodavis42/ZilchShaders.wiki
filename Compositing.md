@@ -1,6 +1,6 @@
 ZilchFragments use a compositing system to build more complex shaders from reusable pieces. Data flow is controlled between fragments and shader stages by adding attributes to fields.
 
-#1. Basics
+# 1. Basics
 Attributes are roughly broken up into two categories: Inputs and Outputs. An input marks a field as requesting it's value to come from some other source. An output marks a field as a potential source to fulfill an input request. At compositing time, the inputs and outputs are evaluated in order to determine what the final composited script should be. Here's a simple example showing input/output attributes on between two scripts.
 
 Given two input fragments:
