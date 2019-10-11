@@ -14,7 +14,8 @@ class FragmentB
 {
   [Input] var Uv : Real2;
   function Main() {}
-}```
+}
+```
 
 When building the composite of [FragmentA, FragmentB], the resultant composited shader will look like:
 `class Result
