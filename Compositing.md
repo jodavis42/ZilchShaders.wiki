@@ -4,7 +4,8 @@ ZilchFragments use a compositing system to build more complex shaders from reusa
 Attributes are roughly broken up into two categories: Inputs and Outputs. An input marks a field as requesting it's value to come from some other source. An output marks a field as a potential source to fulfill an input request. At compositing time, the inputs and outputs are evaluated in order to determine what the final composited script should be. Here's a simple example showing input/output attributes on between two scripts.
 
 Given two input fragments:
-`class FragmentA
+`
+class FragmentA
 {
   [Output] var Uv : Real2;
   function Main() {}
@@ -13,10 +14,12 @@ class FragmentB
 {
   [Input] var Uv : Real2;
   function Main() {}
-}`
+}
+`
 
 When building the composite of [FragmentA, FragmentB], the resultant composited shader will look like:
-`class Result
+`
+class Result
 {
   function Main()
   {
@@ -26,12 +29,14 @@ When building the composite of [FragmentA, FragmentB], the resultant composited 
     fragmentB.Uv = fragmentA.Uv;
     fragmentB.Main();
   }
-}`
+}
+`
 
 As you can see, the input of fragment B's Uv field was fulfilled by fragment A's output.
 
 The same is true for a more complicated scenario with more than 2 fragments:
-`class FragmentA
+`
+class FragmentA
 {
   [Output] var Time : Real;
   [Output] var Uv : Real2;
@@ -50,10 +55,12 @@ class FragmentC
   [Input] var Uv : Real2;
   [Input] var Color : Real4;
   function Main() {}
-}`
+}
+`
 
 which will result in the composite:
-`class Result
+`
+class Result
 {
   function Main()
   {
@@ -71,7 +78,8 @@ which will result in the composite:
     fragmentC.Color = fragmentC.Color;
     fragmentC.Main();
   }
-}`
+}
+`
 
 In this case you can see that fragment B takes in both Uv and Time, both of which were outputs from fragment A. Fragment takes in the Uv from fragment B as it was an output, but Time still comes from fragment A since fragment B only input it and didn't output. Likewise, fragment C takes in Color from fragment A.
 
