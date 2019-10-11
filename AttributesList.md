@@ -41,6 +41,8 @@ Defines a fragment as being a compute shader fragment. The given parameters are 
 
 
 
+***
+
 The below attributes are used during compositing. They can be defined by a user but are not expected to be and may have adverse affects if used incorrectly.
 
 ### [EntryPoint]
