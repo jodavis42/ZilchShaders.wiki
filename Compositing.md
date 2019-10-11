@@ -209,4 +209,4 @@ or even something like
 which is not useful as a property input is always possible to fulfill.
 Note that this also allows dropping any attributes that aren't desired, so an input can only map to fragments or whatever you chose.
 
-There's actually more available attributes then the ones covered so far, but these are the ones defined by [Input] and [Output]. The full list can be found over at "Compositing Attributes".
+There's actually more available attributes then the ones covered so far, but these are the ones defined by [Input] and [Output]. The full list can be found over at [Attribute List](https://github.com/jodavis42/ZilchShaders/wiki/AttributesList).
