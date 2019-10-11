@@ -164,7 +164,8 @@ class CompositedPixel
     
     this.Color = pixelA.Color;
   }
-}```
+}
+```
 
 Unpacking this example is a bit more complicated so let's take this in smaller pieces.
 First of all, notice that a composite now declared fields. These fields are what's used to actually transfer data between the shader stages. So in this case, the vertex stage takes in Position and Normal since the cpu stage defines them as outputs. Likewise, as both Position and Color are inputs in the Pixel stage and they're available outputs from the Vertex stage then these are both defined as outputs from the vertex stage. Note that while Normal was defined as an output of a vertex fragment, as no pixel fragment inputs it this is not transferred between stages.
